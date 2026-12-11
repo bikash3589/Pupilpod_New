@@ -1,0 +1,89 @@
+:root {
+  color-scheme: light;
+  --color-page: #f4f6fa;
+  --color-surface: #fff;
+  --color-surface-muted: #f7f9fc;
+  --color-surface-soft: #f2f6fc;
+  --color-surface-active: #f5f5f5;
+  --color-text: #152b45;
+  --color-text-strong: #18314f;
+  --color-text-muted: #6d7c8e;
+  --color-text-subtle: #8b9aad;
+  --color-text-faint: #8492a3;
+  --color-border: #d9dee6;
+  --color-border-soft: #dce2ea;
+  --color-border-strong: #aeb7c2;
+  --color-primary: #276fc7;
+  --color-primary-hover: #1e5eac;
+  --color-primary-border: #2268bf;
+  --color-primary-text: #0756c8;
+  --color-danger: #c9302c;
+  --color-danger-border: #ef302e;
+  --color-danger-text: #f02020;
+  --color-danger-surface: #fff4f3;
+  --color-warning: #755819;
+  --color-warning-border: #f3d68b;
+  --color-warning-surface: #fff9e9;
+  --color-badge: #216ac6;
+  --color-badge-teal: #18a1b3;
+  --color-badge-purple: #a448df;
+  --color-badge-orange: #ff902f;
+  --color-badge-green: #30b400;
+  --color-white: #fff;
+  --color-overlay: rgb(15 30 48 / 46%);
+  --shadow-panel: 0 1px 2px rgb(16 24 40 / 3%);
+  --shadow-dropdown: 0 8px 22px rgb(20 43 70 / 13%);
+  --shadow-toast: 0 5px 22px rgb(20 43 70 / 15%);
+  --shadow-modal: 0 16px 50px rgb(0 0 0 / 20%);
+  --shadow-inset: inset 0 1px 2px rgb(0 0 0 / 8%);
+  --radius-small: 3px;
+  --radius-medium: 5px;
+  --radius-large: 6px;
+  --radius-pill: 22px;
+  --font-sans: Arial, Helvetica, sans-serif;
+  --focus-outline: #3378ce;
+  --background: var(--color-page);
+  --foreground: var(--color-text);
+}
+
+html {
+  min-height: 100%;
+}
+
+html,
+body {
+  max-width: 100vw;
+  min-height: 100%;
+}
+
+body {
+  color: var(--color-text);
+  background: var(--color-page);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--focus-outline);
+  outline-offset: 2px;
+}

@@ -1,0 +1,130 @@
+.panel {
+  margin: 0 12px 28px;
+  padding: 24px 20px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+}
+
+.panel h2 {
+  margin-bottom: 13px;
+  color: var(--color-text);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.primaryButton,
+.cancelButton {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.primaryButton {
+  color: var(--color-surface);
+  background: var(--color-primary);
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.primaryButton:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 24px;
+  margin-top: 20px;
+  font-size: 12px;
+}
+
+.fileField {
+  display: grid;
+  grid-column: 1 / -1;
+  justify-items: start;
+  gap: 8px;
+  color: var(--color-text);
+}
+
+.fileField input {
+  max-width: 100%;
+  color: var(--color-text);
+  font: inherit;
+}
+
+.requiredNote {
+  grid-column: 1;
+  color: var(--color-text);
+}
+
+.errorMessage,
+.successMessage {
+  grid-column: 2 / -1;
+}
+
+.errorMessage {
+  color: var(--color-danger);
+}
+
+.successMessage {
+  color: var(--color-success);
+}
+
+.submitCell {
+  display: flex;
+  grid-column: 3;
+  gap: 8px;
+}
+
+.cancelButton {
+  border-color: var(--color-border);
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+@media (max-width: 640px) {
+  .panel {
+    margin: 0 8px 20px;
+    padding: 18px 14px;
+  }
+
+  .form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .submitCell,
+  .requiredNote {
+    grid-column: 1;
+  }
+
+  .errorMessage,
+  .successMessage {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .requiredNote,
+  .errorMessage,
+  .successMessage,
+  .submitCell {
+    grid-column: 1;
+  }
+}

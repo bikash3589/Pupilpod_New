@@ -1,0 +1,20 @@
+export type Student = {
+  id: string;
+  name: string;
+  admissionNo: string;
+  erpId: string;
+  username: string;
+  phone: string;
+  email: string;
+  program: string;
+  className: string;
+  section: string;
+  academicYear: string;
+  fatherName: string;
+  fatherPhone: string;
+  motherName: string;
+  motherPhone: string;
+  motherEmail: string;
+  siblings: number;
+  elective?: string;
+};

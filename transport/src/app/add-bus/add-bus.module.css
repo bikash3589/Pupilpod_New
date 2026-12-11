@@ -1,0 +1,153 @@
+.panel {
+  margin: 0 12px 28px;
+  padding: 24px 20px;
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-panel);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+}
+
+.panel h2 {
+  margin-bottom: 16px;
+  color: var(--color-text);
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 24px;
+}
+
+.field {
+  display: grid;
+  align-content: start;
+  gap: 7px;
+  min-width: 0;
+  color: var(--color-text);
+  font-size: 13px;
+}
+
+.field input:not([type="file"]) {
+  width: 100%;
+  height: 36px;
+  padding: 6px 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  font: inherit;
+}
+
+.field input:focus {
+  border-color: var(--color-primary);
+  outline: 2px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+.field input[type="file"] {
+  max-width: 100%;
+  color: var(--color-text);
+  font: inherit;
+}
+
+.formFooter {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px 24px;
+  margin-top: -1px;
+  font-size: 12px;
+}
+
+.requiredNote {
+  grid-column: 1;
+  color: var(--color-text);
+}
+
+.errorMessage {
+  grid-column: 2 / -1;
+  color: var(--color-danger);
+}
+
+.buttons {
+  display: flex;
+  grid-column: 3;
+  gap: 8px;
+}
+
+.submitButton,
+.cancelButton {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.submitButton {
+  color: var(--color-surface);
+  background: var(--color-primary);
+}
+
+.submitButton:hover:not(:disabled) {
+  background: var(--color-primary-hover);
+}
+
+.submitButton:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.cancelButton {
+  border-color: var(--color-border);
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+@media (max-width: 760px) {
+  .panel {
+    margin: 0 8px 20px;
+    padding: 18px 14px;
+  }
+
+  .form,
+  .formFooter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .formFooter {
+    margin-top: 0;
+  }
+
+  .buttons {
+    grid-column: 2;
+  }
+
+  .errorMessage {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 460px) {
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .formFooter {
+    grid-template-columns: 1fr;
+  }
+
+  .requiredNote,
+  .errorMessage,
+  .buttons {
+    grid-column: 1;
+  }
+}

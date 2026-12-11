@@ -1,0 +1,238 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Student {
+  id           String              @id @default(uuid()) @db.Uuid
+  name         String              @default("")
+  admissionNo  String?             @default("")
+  erpId        String?             @default("")
+  username     String?             @default("")
+  phone        String?             @default("")
+  email        String?             @default("")
+  program      String?             @default("CBSE")
+  className    String?             @default("")
+  section      String?             @default("")
+  academicYear String?             @default("2026-2027")
+  fatherName   String?             @default("")
+  fatherPhone  String?             @default("")
+  motherName   String?             @default("")
+  motherPhone  String?             @default("")
+  motherEmail  String?             @default("")
+  siblings     Int                 @default(0)
+  elective     String?             @default("")
+
+  // Preserved legacy columns
+  studentCode  String?
+  firstName    String?
+  lastName     String?
+  dateOfBirth  DateTime?
+  gender       String?
+  isActive     Boolean?            @default(true)
+
+  enrollments     StudentEnrollment[]
+  firstAidRecords FirstAidRecord[]
+  medicalForms    MedicalForm[]
+
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+}
+
+model AcademicYear {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String   @unique
+  startDate DateTime
+  endDate   DateTime
+  isCurrent Boolean  @default(false)
+
+  enrollments StudentEnrollment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model StudentEnrollment {
+  id             String  @id @default(uuid()) @db.Uuid
+  studentId      String  @db.Uuid
+  academicYearId String  @db.Uuid
+  grade          String
+  section        String?
+  rollNumber     String?
+  status         String  @default("ACTIVE")
+
+  student      Student      @relation(fields: [studentId], references: [id])
+  academicYear AcademicYear @relation(fields: [academicYearId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([studentId, academicYearId])
+  @@index([academicYearId])
+}
+
+model Application {
+  id                      String   @id @default(uuid()) @db.Uuid
+  applicationNo           String   @default("")
+  academicYear            String   @default("2026-2027")
+  status                  String   @default("Pending")
+
+  // Student Details
+  surname                 String   @default("")
+  firstName               String   @default("")
+  preferredName           String   @default("")
+  officialName            String   @default("")
+  nameInCharacters        String   @default("")
+  gender                  String   @default("")
+  dob                     String   @default("")
+  homeLanguagePrimary     String   @default("")
+  homeLanguageSecondary   String   @default("")
+  firstLanguage           String   @default("")
+  secondLanguage          String   @default("")
+  thirdLanguage           String   @default("")
+  countryOfBirth          String   @default("")
+  citizenship             String   @default("")
+  anticipatedYearOfEntry  String   @default("")
+  intendedStartDate       String   @default("")
+  yearGroupAtEntry        String   @default("")
+  currentSchoolRefEmail   String   @default("")
+  previousSchools         Json?
+  homeAddress             String   @default("")
+  homeAddressDistrict     String   @default("")
+  homeAddressCountry      String   @default("")
+
+  // Parent 1 Details
+  parentTitle             String   @default("")
+  parentSurname           String   @default("")
+  parentFirstName         String   @default("")
+  parentPreferredName     String   @default("")
+  parentOfficialName      String   @default("")
+  parentNameInCharacters  String   @default("")
+  parentGender            String   @default("")
+  parentRelationship      String   @default("")
+  parentFirstLanguage     String   @default("")
+  parentSecondLanguage    String   @default("")
+  parentCitizenship       String   @default("")
+  parentNationalId        String   @default("")
+  parentResidencyVisaType String   @default("")
+  parentVisaExpiry        String   @default("")
+  parentEmail             String   @default("")
+  parentPhone1Type        String   @default("")
+  parentPhone1Code        String   @default("")
+  parentPhone1Number      String   @default("")
+  parentPhone2Type        String   @default("")
+  parentPhone2Code        String   @default("")
+  parentPhone2Number      String   @default("")
+  parentProfession        String   @default("")
+  parentEmployer          String   @default("")
+
+  // Parent 2 Details
+  noSecondParent          Boolean  @default(false)
+  parent2Title            String   @default("")
+  parent2Surname          String   @default("")
+  parent2FirstName        String   @default("")
+  parent2PreferredName    String   @default("")
+  parent2OfficialName     String   @default("")
+  parent2NameInCharacters String   @default("")
+  parent2Gender           String   @default("")
+  parent2Relationship     String   @default("")
+  parent2FirstLanguage    String   @default("")
+  parent2SecondLanguage   String   @default("")
+  parent2Citizenship      String   @default("")
+  parent2NationalId       String   @default("")
+  parent2ResidencyVisaType String  @default("")
+  parent2VisaExpiry       String   @default("")
+  parent2Email            String   @default("")
+  parent2Phone1Type       String   @default("")
+  parent2Phone1Code       String   @default("")
+  parent2Phone1Number     String   @default("")
+  parent2Phone2Type       String   @default("")
+  parent2Phone2Code       String   @default("")
+  parent2Phone2Number     String   @default("")
+  parent2Profession       String   @default("")
+  parent2Employer         String   @default("")
+
+  // Other Details
+  siblings                Json?
+  languageChoice          String   @default("")
+  languageChoiceExperience String  @default("")
+  scholarshipInterest     String   @default("No")
+  scholarshipRequired     String   @default("No")
+  howDidYouHear           String   @default("")
+  agreeToTerms            Boolean  @default(false)
+  skipNotificationEmail   Boolean  @default(true)
+
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+}
+
+model FirstAidRecord {
+  id           String   @id @default(uuid()) @db.Uuid
+  studentId    String?  @db.Uuid
+  student      Student? @relation(fields: [studentId], references: [id])
+  studentName  String   @default("")
+  program      String   @default("")
+  className    String   @default("")
+  section      String   @default("")
+  firstAider   String   @default("Gopi Gopi")
+  incidentDate String   @default("")
+  incidentTime String   @default("")
+  treatment    String   @default("")
+  notes        String   @default("")
+  description  String?  @default("")
+  actionTaken  String?  @default("")
+  followUp     String?  @default("")
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model ButtonPermission {
+  id         String   @id @default(uuid()) @db.Uuid
+  role       String   @default("Administrator")
+  buttonName String
+  staff      String?  @default("")
+  category   String   @default("Student View")
+  isEnabled  Boolean  @default(true)
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([role, buttonName])
+}
+
+model Staff {
+  id         String   @id @default(uuid()) @db.Uuid
+  staffCode  String?  @unique
+  name       String
+  email      String?  @default("")
+  phone      String?  @default("")
+  role       String?  @default("Staff")
+  department String?  @default("General")
+  isActive   Boolean  @default(true)
+
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model MedicalForm {
+  id                 String   @id @default(uuid()) @db.Uuid
+  studentId          String?  @db.Uuid
+  student            Student? @relation(fields: [studentId], references: [id])
+  studentName        String   @default("")
+  program            String   @default("")
+  className          String   @default("")
+  section            String   @default("")
+  rollGroup          String   @default("")
+  bloodType          String   @default("")
+  longTermMedication String   @default("")
+  tetanus10Years     String   @default("")
+  comment            String   @default("")
+
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
